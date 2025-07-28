@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Clock, MapPin, Wind } from 'lucide-react';
+import { Clock, MapPin, Wind, Zap, Bot, Scan, Glasses } from 'lucide-react';
 
 const sessions = [
   {
@@ -43,14 +43,20 @@ const sessions = [
   },
   {
     title: 'Holistic Wellness Fusion',
-    description: 'A unique session blending Vinyasa yoga, guided meditation, and a concluding sound bath to harmonize mind, body, and spirit.',
+    description: 'A cutting-edge session integrating VR nature therapy, AI-driven CBT coaching, and posture correction. The session dynamically adapts to your mood and stress levels, measured by a biometric scanner (HRV, stress, oxygen), while blending Vinyasa yoga, meditation, and a sound bath for a truly personalized and harmonizing experience.',
     location: 'Zenith Pod D',
     time: '3:00 PM - 4:30 PM',
-    tags: ['Yoga', 'Meditation', 'Sound Healing', 'Advanced'],
+    tags: ['Yoga', 'Meditation', 'Sound Healing', 'Advanced', 'VR', 'AI Coaching', 'Biometrics'],
     image: 'https://placehold.co/600x400',
     hint: 'holistic wellness'
   },
 ];
+
+const icons = {
+  'VR': <Glasses className="h-4 w-4 mr-2" />,
+  'AI Coaching': <Bot className="h-4 w-4 mr-2" />,
+  'Biometrics': <Scan className="h-4 w-4 mr-2" />,
+}
 
 export default function SessionsPage() {
   return (
@@ -69,7 +75,12 @@ export default function SessionsPage() {
             <CardHeader>
               <CardTitle className="font-headline text-2xl">{session.title}</CardTitle>
               <div className="flex flex-wrap gap-2 pt-2">
-                {session.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+                {session.tags.map(tag => (
+                  <Badge key={tag} variant={Object.keys(icons).includes(tag) ? "default" : "secondary"} className="flex items-center">
+                    {icons[tag as keyof typeof icons]}
+                    {tag}
+                  </Badge>
+                ))}
               </div>
             </CardHeader>
             <CardContent className="flex-grow">
