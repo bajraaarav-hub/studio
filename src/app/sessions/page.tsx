@@ -41,6 +41,15 @@ const sessions = [
     image: 'https://placehold.co/600x400',
     hint: 'energetic yoga'
   },
+  {
+    title: 'Holistic Wellness Fusion',
+    description: 'A unique session blending Vinyasa yoga, guided meditation, and a concluding sound bath to harmonize mind, body, and spirit.',
+    location: 'Zenith Pod D',
+    time: '3:00 PM - 4:30 PM',
+    tags: ['Yoga', 'Meditation', 'Sound Healing', 'Advanced'],
+    image: 'https://placehold.co/600x400',
+    hint: 'holistic wellness'
+  },
 ];
 
 export default function SessionsPage() {
