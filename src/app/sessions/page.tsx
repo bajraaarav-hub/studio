@@ -1,8 +1,22 @@
+
+'use client';
+
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Clock, MapPin, Wind, Zap, Bot, Scan, Glasses } from 'lucide-react';
+import { Clock, MapPin, Wind, Zap, Bot, Scan, Glasses, CreditCard, Radio } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from '@/components/ui/dialog';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 
 const sessions = [
   {
@@ -66,7 +80,7 @@ export default function SessionsPage() {
         <p className="text-muted-foreground mt-2 text-lg">Find your moment of peace in our nearby pods.</p>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
         {sessions.map((session, index) => (
           <Card key={index} className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300
            lg:[&:nth-child(5)]:col-start-2">
@@ -98,9 +112,59 @@ export default function SessionsPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full">
-                <Wind className="mr-2 h-4 w-4" /> Book Now
-              </Button>
+              {session.title === 'Holistic Wellness Fusion' ? (
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button className="w-full">
+                      <Wind className="mr-2 h-4 w-4" /> Book Now
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[425px]">
+                    <DialogHeader>
+                      <DialogTitle className="font-headline text-2xl">Confirm Your Booking</DialogTitle>
+                      <DialogDescription>
+                        Complete your booking for the Holistic Wellness Fusion session.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <div className="py-4">
+                      <div className="text-center mb-6">
+                        <p className="text-lg text-muted-foreground">Price</p>
+                        <p className="text-3xl font-bold font-headline">₹600 – ₹800/hr</p>
+                      </div>
+                      <RadioGroup defaultValue="card">
+                        <Label className="font-body text-base">Payment Method</Label>
+                        <div className="space-y-2 mt-2">
+                          <div className="flex items-center space-x-2">
+                             <RadioGroupItem value="card" id="card" />
+                            <Label htmlFor="card" className="flex items-center cursor-pointer"><CreditCard className="mr-2 h-5 w-5"/>Credit/Debit Card</Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                             <RadioGroupItem value="upi" id="upi" />
+                             <Label htmlFor="upi" className="flex items-center cursor-pointer">
+                                <svg className="mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 14h14"/><path d="M12 11v8"/><path d="M17.5 11h-11A1.5 1.5 0 0 1 5 9.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2.5a1.5 1.5 0 0 1-1.5 1.5Z"/><path d="M8 5V3"/></svg>
+                                UPI
+                             </Label>
+                          </div>
+                           <div className="flex items-center space-x-2">
+                             <RadioGroupItem value="netbanking" id="netbanking" />
+                            <Label htmlFor="netbanking" className="flex items-center cursor-pointer">
+                                <svg className="mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h16v10H4z"/><path d="m22 10-10-6-10 6"/><path d="M8 14v2"/><path d="M12 14v2"/><path d="M16 14v2"/></svg>
+                                Net Banking
+                            </Label>
+                          </div>
+                        </div>
+                      </RadioGroup>
+                    </div>
+                    <DialogFooter>
+                      <Button type="submit" className="w-full">Confirm Booking</Button>
+                    </DialogFooter>
+                  </DialogContent>
+                </Dialog>
+              ) : (
+                <Button className="w-full">
+                  <Wind className="mr-2 h-4 w-4" /> Book Now
+                </Button>
+              )}
             </CardFooter>
           </Card>
         ))}
