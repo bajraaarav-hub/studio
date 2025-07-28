@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import {
   Heart,
-  Lungs,
+  AirVent,
   Droplets,
   PenSquare,
   Sparkles,
@@ -149,7 +149,7 @@ export default function JournalPage() {
                       <FormItem><FormLabel><Droplets className="inline h-4 w-4 mr-1"/>Blood Pressure</FormLabel><FormControl><Input placeholder="120/80" {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
                     <FormField control={form.control} name="oxygenLevel" render={({ field }) => (
-                      <FormItem><FormLabel><Lungs className="inline h-4 w-4 mr-1"/>Oxygen</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                      <FormItem><FormLabel><AirVent className="inline h-4 w-4 mr-1"/>Oxygen</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
                     <FormField control={form.control} name="cholesterolLevel" render={({ field }) => (
                       <FormItem><FormLabel><BrainCircuit className="inline h-4 w-4 mr-1"/>Cholesterol</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
