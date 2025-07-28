@@ -1,3 +1,119 @@
-export default function Home() {
-  return <></>;
+"use client";
+import React, { useState } from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { Smile, Meh, Frown, Sparkles, BookOpen } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import Link from 'next/link';
+import { cn } from '@/lib/utils';
+
+const moodOptions = [
+  { name: 'Happy', icon: Smile, color: 'text-green-500' },
+  { name: 'Neutral', icon: Meh, color: 'text-yellow-500' },
+  { name: 'Sad', icon: Frown, color: 'text-blue-500' },
+];
+
+const wellnessData = [
+  { name: 'Heart Rate', value: 72, unit: 'bpm' },
+  { name: 'Oxygen', value: 98, unit: '%' },
+  { name: 'Stress', value: 35, unit: '/100' },
+  { name: 'Sleep', value: 8.2, unit: 'hrs' },
+];
+
+export default function DashboardPage() {
+  const [selectedMood, setSelectedMood] = useState<string | null>(null);
+
+  return (
+    <div className="container mx-auto p-4 md:p-8 space-y-8 animate-fade-in">
+      <div className="text-center">
+        <h1 className="text-4xl md:text-5xl font-headline tracking-tight">Welcome to Soul Stretch</h1>
+        <p className="text-muted-foreground mt-2 text-lg">Your personal space for reflection and growth.</p>
+      </div>
+      
+      <Card className="shadow-lg transition-transform transform hover:scale-[1.01]">
+        <CardHeader>
+          <CardTitle className="font-headline text-2xl">How are you feeling today?</CardTitle>
+          <CardDescription>Select a mood to help track your emotional wellness.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex justify-center space-x-4">
+            {moodOptions.map((mood) => (
+              <Button
+                key={mood.name}
+                variant={selectedMood === mood.name ? 'default' : 'outline'}
+                className={cn(
+                  'flex-col h-24 w-24 rounded-lg transition-all transform hover:-translate-y-1',
+                   selectedMood === mood.name ? 'bg-primary/80 text-primary-foreground' : ''
+                )}
+                onClick={() => setSelectedMood(mood.name)}
+              >
+                <mood.icon className={cn('h-10 w-10 mb-2', mood.color)} />
+                <span className="font-body">{mood.name}</span>
+              </Button>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="grid md:grid-cols-2 gap-8">
+        <Card className="shadow-lg transition-transform transform hover:scale-[1.01]">
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl">Today's Wellness Snapshot</CardTitle>
+            <CardDescription>A summary of your key health metrics.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={wellnessData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                  <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: 'hsl(var(--background))',
+                      borderColor: 'hsl(var(--border))',
+                      borderRadius: 'var(--radius)',
+                    }}
+                    labelStyle={{ color: 'hsl(var(--foreground))' }}
+                  />
+                  <Bar dataKey="value" radius={[4, 4, 0, 0]}>
+                    {wellnessData.map((_entry, index) => (
+                      <Cell key={`cell-${index}`} fill={`hsl(var(--chart-${index + 1}))`} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="space-y-8 flex flex-col">
+            <Card className="flex-1 flex flex-col justify-between shadow-lg transition-transform transform hover:scale-[1.01]">
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl flex items-center"><BookOpen className="mr-2 h-6 w-6"/>Start a Journal Entry</CardTitle>
+                    <CardDescription>Capture your thoughts and feelings to understand yourself better.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground mb-4">Journaling is a powerful tool for self-discovery. Track your journey and gain insights over time.</p>
+                    <Button asChild className="w-full">
+                        <Link href="/journal">Write in Journal</Link>
+                    </Button>
+                </CardContent>
+            </Card>
+            <Card className="flex-1 flex flex-col justify-between shadow-lg transition-transform transform hover:scale-[1.01]">
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl flex items-center"><Sparkles className="mr-2 h-6 w-6"/>AI-Powered Reflections</CardTitle>
+                    <CardDescription>Get personalized insights based on your journal entries.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground mb-4">Our AI analyzes your entries to provide gentle reflections, helping you find patterns and clarity.</p>
+                     <Button asChild className="w-full" variant="secondary">
+                        <Link href="/journal">Explore Reflections</Link>
+                    </Button>
+                </CardContent>
+            </Card>
+        </div>
+      </div>
+    </div>
+  );
 }

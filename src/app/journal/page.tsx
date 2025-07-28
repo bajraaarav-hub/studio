@@ -1,0 +1,219 @@
+'use client';
+
+import { useState } from 'react';
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import {
+  Heart,
+  Lungs,
+  Droplets,
+  PenSquare,
+  Sparkles,
+  ChevronDown,
+  Loader2,
+  BrainCircuit,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { useToast } from '@/hooks/use-toast';
+import { getReflection } from './actions';
+import type { JournalEntry } from '@/lib/types';
+import { Progress } from '@/components/ui/progress';
+
+const journalFormSchema = z.object({
+  journalEntry: z.string().min(10, { message: 'Journal entry must be at least 10 characters long.' }),
+  mood: z.string().min(2, { message: 'Please enter your mood.' }),
+  heartRate: z.coerce.number().positive({ message: 'Must be a positive number.' }),
+  bloodPressure: z.string().regex(/^\d{2,3}\/\d{2,3}$/, { message: 'Format must be e.g., 120/80' }),
+  oxygenLevel: z.coerce.number().min(80).max(100, { message: 'Must be between 80 and 100.' }),
+  cholesterolLevel: z.coerce.number().positive({ message: 'Must be a positive number.' }),
+});
+
+type JournalFormValues = z.infer<typeof journalFormSchema>;
+
+export default function JournalPage() {
+  const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  const form = useForm<JournalFormValues>({
+    resolver: zodResolver(journalFormSchema),
+    defaultValues: {
+      journalEntry: '',
+      mood: '',
+      heartRate: 70,
+      bloodPressure: '120/80',
+      oxygenLevel: 98,
+      cholesterolLevel: 150,
+    },
+  });
+
+  const onSubmit: SubmitHandler<JournalFormValues> = async (data) => {
+    setIsLoading(true);
+    const result = await getReflection(data);
+    setIsLoading(false);
+
+    if (result.success && result.data) {
+      const newEntry: JournalEntry = {
+        id: new Date().toISOString(),
+        date: new Date(),
+        input: data,
+        reflection: result.data,
+      };
+      setJournalEntries([newEntry, ...journalEntries]);
+      form.reset();
+      toast({
+        title: 'Reflection Generated',
+        description: 'Your new journal entry and reflection are saved.',
+      });
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Oh no! Something went wrong.',
+        description: result.error,
+      });
+    }
+  };
+
+  return (
+    <div className="container mx-auto p-4 md:p-8">
+      <div className="grid md:grid-cols-3 gap-8">
+        <div className="md:col-span-1">
+          <Card className="sticky top-24 shadow-lg">
+            <CardHeader>
+              <CardTitle className="font-headline text-2xl flex items-center">
+                <PenSquare className="mr-2" /> New Entry
+              </CardTitle>
+              <CardDescription>
+                Record your thoughts and health data to generate an AI reflection.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="journalEntry"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Today's Thoughts</FormLabel>
+                        <FormControl>
+                          <Textarea placeholder="How was your day? What's on your mind?" {...field} rows={5} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="mood"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Current Mood</FormLabel>
+                        <FormControl>
+                          <Input placeholder="e.g., Grateful, Anxious, Hopeful" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <div className="grid grid-cols-2 gap-4">
+                    <FormField control={form.control} name="heartRate" render={({ field }) => (
+                      <FormItem><FormLabel><Heart className="inline h-4 w-4 mr-1"/>Heart Rate</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                    <FormField control={form.control} name="bloodPressure" render={({ field }) => (
+                      <FormItem><FormLabel><Droplets className="inline h-4 w-4 mr-1"/>Blood Pressure</FormLabel><FormControl><Input placeholder="120/80" {...field} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                    <FormField control={form.control} name="oxygenLevel" render={({ field }) => (
+                      <FormItem><FormLabel><Lungs className="inline h-4 w-4 mr-1"/>Oxygen</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                    <FormField control={form.control} name="cholesterolLevel" render={({ field }) => (
+                      <FormItem><FormLabel><BrainCircuit className="inline h-4 w-4 mr-1"/>Cholesterol</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                  </div>
+                  <Button type="submit" disabled={isLoading} className="w-full">
+                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                    Generate Reflection
+                  </Button>
+                </form>
+              </Form>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="md:col-span-2">
+          <h2 className="text-3xl font-headline mb-4">Past Entries</h2>
+          {journalEntries.length > 0 ? (
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              {journalEntries.map((entry) => (
+                <AccordionItem value={entry.id} key={entry.id} className="bg-card border rounded-lg shadow-sm">
+                  <AccordionTrigger className="px-6 py-4 hover:no-underline">
+                    <div className="flex justify-between items-center w-full">
+                      <span className="font-bold text-lg font-headline">
+                        {entry.date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                      </span>
+                      <div className="flex items-center">
+                        <span className="text-sm text-muted-foreground mr-4">Mood: {entry.input.mood}</span>
+                      </div>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="font-headline">Your Thoughts</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="whitespace-pre-wrap">{entry.input.journalEntry}</p>
+                      </CardContent>
+                    </Card>
+                    {entry.reflection && (
+                       <Card className="mt-4 bg-primary/5">
+                        <CardHeader>
+                          <CardTitle className="font-headline flex items-center"><Sparkles className="mr-2 text-primary"/> AI Reflection</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="italic mb-4 text-card-foreground/80">{entry.reflection.reflection}</p>
+                          <FormLabel>Stress Level: {entry.reflection.stressLevel}/100</FormLabel>
+                          <Progress value={entry.reflection.stressLevel} className="mt-2 h-2" />
+                        </CardContent>
+                      </Card>
+                    )}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          ) : (
+            <Card className="flex flex-col items-center justify-center text-center p-12 h-full border-dashed">
+                <CardTitle className="font-headline text-xl">Your Journal is Empty</CardTitle>
+                <CardDescription className="mt-2">Start by writing a new entry to see your reflections here.</CardDescription>
+            </Card>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
