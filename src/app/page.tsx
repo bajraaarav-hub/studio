@@ -1,11 +1,12 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { Smile, Meh, Frown, Sparkles, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import type { JournalEntry } from '@/lib/types';
 
 const moodOptions = [
   { name: 'Happy', icon: Smile, color: 'text-green-500' },
@@ -13,15 +14,37 @@ const moodOptions = [
   { name: 'Sad', icon: Frown, color: 'text-blue-500' },
 ];
 
-const wellnessData = [
-  { name: 'Heart Rate', value: 72, unit: 'bpm' },
-  { name: 'Oxygen', value: 98, unit: '%' },
-  { name: 'Stress', value: 35, unit: '/100' },
-  { name: 'Sleep', value: 8.2, unit: 'hrs' },
+const defaultWellnessData = [
+  { name: 'Heart Rate', value: 0, unit: 'bpm' },
+  { name: 'Oxygen', value: 0, unit: '%' },
+  { name: 'Cholesterol', value: 0, unit: 'mg/dL' },
+  { name: 'Stress', value: 0, unit: '/100' },
 ];
 
 export default function DashboardPage() {
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
+  const [wellnessData, setWellnessData] = useState(defaultWellnessData);
+
+  useEffect(() => {
+    try {
+      const storedEntries = localStorage.getItem('journalEntries');
+      if (storedEntries) {
+        const parsedEntries: JournalEntry[] = JSON.parse(storedEntries);
+        if (parsedEntries.length > 0) {
+          const latestEntry = parsedEntries[0];
+          const newWellnessData = [
+            { name: 'Heart Rate', value: latestEntry.input.heartRate, unit: 'bpm' },
+            { name: 'Oxygen', value: latestEntry.input.oxygenLevel, unit: '%' },
+            { name: 'Cholesterol', value: latestEntry.input.cholesterolLevel, unit: 'mg/dL' },
+            { name: 'Stress', value: latestEntry.reflection?.stressLevel ?? 0, unit: '/100' },
+          ];
+          setWellnessData(newWellnessData);
+        }
+      }
+    } catch (error) {
+        console.error("Failed to parse journal entries from localStorage", error);
+    }
+  }, []);
 
   return (
     <div className="container mx-auto p-4 md:p-8 space-y-8 animate-fade-in">
@@ -59,7 +82,7 @@ export default function DashboardPage() {
         <Card className="shadow-lg transition-transform transform hover:scale-[1.01]">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Today's Wellness Snapshot</CardTitle>
-            <CardDescription>A summary of your key health metrics.</CardDescription>
+            <CardDescription>A summary of your key health metrics from your latest journal entry.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -75,6 +98,7 @@ export default function DashboardPage() {
                       borderRadius: 'var(--radius)',
                     }}
                     labelStyle={{ color: 'hsl(var(--foreground))' }}
+                     formatter={(value, name, props) => [`${value} ${props.payload.unit}`]}
                   />
                   <Bar dataKey="value" radius={[4, 4, 0, 0]}>
                     {wellnessData.map((_entry, index) => (

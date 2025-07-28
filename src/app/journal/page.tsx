@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -10,7 +10,6 @@ import {
   Droplets,
   PenSquare,
   Sparkles,
-  ChevronDown,
   Loader2,
   BrainCircuit,
 } from 'lucide-react';
@@ -60,6 +59,23 @@ export default function JournalPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
+  useEffect(() => {
+    try {
+      const storedEntries = localStorage.getItem('journalEntries');
+      if (storedEntries) {
+        const parsedEntries: JournalEntry[] = JSON.parse(storedEntries);
+        // Dates need to be reconstructed
+        const entriesWithDates = parsedEntries.map(entry => ({
+          ...entry,
+          date: new Date(entry.date),
+        }));
+        setJournalEntries(entriesWithDates);
+      }
+    } catch (error) {
+      console.error("Failed to parse journal entries from localStorage", error);
+    }
+  }, []);
+
   const form = useForm<JournalFormValues>({
     resolver: zodResolver(journalFormSchema),
     defaultValues: {
@@ -84,7 +100,9 @@ export default function JournalPage() {
         input: data,
         reflection: result.data,
       };
-      setJournalEntries([newEntry, ...journalEntries]);
+      const updatedEntries = [newEntry, ...journalEntries];
+      setJournalEntries(updatedEntries);
+      localStorage.setItem('journalEntries', JSON.stringify(updatedEntries));
       form.reset();
       toast({
         title: 'Reflection Generated',
@@ -197,7 +215,7 @@ export default function JournalPage() {
                         </CardHeader>
                         <CardContent>
                           <p className="italic mb-4 text-card-foreground/80">{entry.reflection.reflection}</p>
-                          <p className="text-sm font-medium">Stress Level: {entry.reflection.stressLevel}/100</p>
+                           <p className="text-sm font-medium">Stress Level: {entry.reflection.stressLevel}/100</p>
                           <Progress value={entry.reflection.stressLevel} className="mt-2 h-2" />
                         </CardContent>
                       </Card>
