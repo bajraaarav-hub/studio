@@ -197,7 +197,7 @@ export default function JournalPage() {
                         </CardHeader>
                         <CardContent>
                           <p className="italic mb-4 text-card-foreground/80">{entry.reflection.reflection}</p>
-                          <FormLabel>Stress Level: {entry.reflection.stressLevel}/100</FormLabel>
+                          <p className="text-sm font-medium">Stress Level: {entry.reflection.stressLevel}/100</p>
                           <Progress value={entry.reflection.stressLevel} className="mt-2 h-2" />
                         </CardContent>
                       </Card>
