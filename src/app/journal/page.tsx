@@ -12,6 +12,7 @@ import {
   Sparkles,
   Loader2,
   BrainCircuit,
+  Lock,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -57,6 +58,7 @@ type JournalFormValues = z.infer<typeof journalFormSchema>;
 export default function JournalPage() {
   const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasSubmittedToday, setHasSubmittedToday] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -70,6 +72,14 @@ export default function JournalPage() {
           date: new Date(entry.date),
         }));
         setJournalEntries(entriesWithDates);
+
+        if (entriesWithDates.length > 0) {
+            const lastEntryDate = entriesWithDates[0].date;
+            const today = new Date();
+            if (lastEntryDate.toDateString() === today.toDateString()) {
+                setHasSubmittedToday(true);
+            }
+        }
       }
     } catch (error) {
       console.error("Failed to parse journal entries from localStorage", error);
@@ -86,7 +96,12 @@ export default function JournalPage() {
       oxygenLevel: 98,
       cholesterolLevel: 150,
     },
+    disabled: hasSubmittedToday,
   });
+  
+  useEffect(() => {
+    form.reset(undefined, { keepValues: true, keepDirty: true, keepDefaultValues: true });
+  }, [hasSubmittedToday, form]);
 
   const onSubmit: SubmitHandler<JournalFormValues> = async (data) => {
     setIsLoading(true);
@@ -102,6 +117,7 @@ export default function JournalPage() {
       };
       const updatedEntries = [newEntry, ...journalEntries];
       setJournalEntries(updatedEntries);
+      setHasSubmittedToday(true);
       localStorage.setItem('journalEntries', JSON.stringify(updatedEntries));
       form.reset();
       toast({
@@ -131,54 +147,62 @@ export default function JournalPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                  <FormField
-                    control={form.control}
-                    name="journalEntry"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Today's Thoughts</FormLabel>
-                        <FormControl>
-                          <Textarea placeholder="How was your day? What's on your mind?" {...field} rows={5} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="mood"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Current Mood</FormLabel>
-                        <FormControl>
-                          <Input placeholder="e.g., Grateful, Anxious, Hopeful" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <div className="grid grid-cols-2 gap-4">
-                    <FormField control={form.control} name="heartRate" render={({ field }) => (
-                      <FormItem><FormLabel><Heart className="inline h-4 w-4 mr-1"/>Heart Rate</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={form.control} name="bloodPressure" render={({ field }) => (
-                      <FormItem><FormLabel><Droplets className="inline h-4 w-4 mr-1"/>Blood Pressure</FormLabel><FormControl><Input placeholder="120/80" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={form.control} name="oxygenLevel" render={({ field }) => (
-                      <FormItem><FormLabel><AirVent className="inline h-4 w-4 mr-1"/>Oxygen</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={form.control} name="cholesterolLevel" render={({ field }) => (
-                      <FormItem><FormLabel><BrainCircuit className="inline h-4 w-4 mr-1"/>Cholesterol</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                  </div>
-                  <Button type="submit" disabled={isLoading} className="w-full">
-                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                    Generate Reflection
-                  </Button>
-                </form>
-              </Form>
+              {hasSubmittedToday ? (
+                 <div className="flex flex-col items-center justify-center text-center p-8 rounded-lg bg-muted">
+                    <Lock className="h-12 w-12 text-muted-foreground mb-4" />
+                    <CardTitle className="font-headline text-xl">Entry Submitted</CardTitle>
+                    <CardDescription className="mt-2">You have already submitted your journal for today. Please come back tomorrow to write a new entry.</CardDescription>
+                </div>
+              ) : (
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <FormField
+                      control={form.control}
+                      name="journalEntry"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Today's Thoughts</FormLabel>
+                          <FormControl>
+                            <Textarea placeholder="How was your day? What's on your mind?" {...field} rows={5} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="mood"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Current Mood</FormLabel>
+                          <FormControl>
+                            <Input placeholder="e.g., Grateful, Anxious, Hopeful" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <div className="grid grid-cols-2 gap-4">
+                      <FormField control={form.control} name="heartRate" render={({ field }) => (
+                        <FormItem><FormLabel><Heart className="inline h-4 w-4 mr-1"/>Heart Rate</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                      )} />
+                      <FormField control={form.control} name="bloodPressure" render={({ field }) => (
+                        <FormItem><FormLabel><Droplets className="inline h-4 w-4 mr-1"/>Blood Pressure</FormLabel><FormControl><Input placeholder="120/80" {...field} /></FormControl><FormMessage /></FormItem>
+                      )} />
+                      <FormField control={form.control} name="oxygenLevel" render={({ field }) => (
+                        <FormItem><FormLabel><AirVent className="inline h-4 w-4 mr-1"/>Oxygen</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                      )} />
+                      <FormField control={form.control} name="cholesterolLevel" render={({ field }) => (
+                        <FormItem><FormLabel><BrainCircuit className="inline h-4 w-4 mr-1"/>Cholesterol</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                      )} />
+                    </div>
+                    <Button type="submit" disabled={isLoading} className="w-full">
+                      {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                      Generate Reflection
+                    </Button>
+                  </form>
+                </Form>
+              )}
             </CardContent>
           </Card>
         </div>
