@@ -15,6 +15,8 @@ const moodOptions = [
 ];
 
 const defaultWellnessData = [
+  { name: 'Systolic', value: 0, unit: 'mmHg' },
+  { name: 'Diastolic', value: 0, unit: 'mmHg' },
   { name: 'Heart Rate', value: 0, unit: 'bpm' },
   { name: 'Oxygen', value: 0, unit: '%' },
   { name: 'Cholesterol', value: 0, unit: 'mg/dL' },
@@ -32,7 +34,10 @@ export default function DashboardPage() {
         const parsedEntries: JournalEntry[] = JSON.parse(storedEntries);
         if (parsedEntries.length > 0) {
           const latestEntry = parsedEntries[0];
+          const [systolic, diastolic] = latestEntry.input.bloodPressure.split('/').map(Number);
           const newWellnessData = [
+            { name: 'Systolic', value: systolic || 0, unit: 'mmHg' },
+            { name: 'Diastolic', value: diastolic || 0, unit: 'mmHg' },
             { name: 'Heart Rate', value: latestEntry.input.heartRate, unit: 'bpm' },
             { name: 'Oxygen', value: latestEntry.input.oxygenLevel, unit: '%' },
             { name: 'Cholesterol', value: latestEntry.input.cholesterolLevel, unit: 'mg/dL' },
@@ -102,7 +107,7 @@ export default function DashboardPage() {
                   />
                   <Bar dataKey="value" radius={[4, 4, 0, 0]}>
                     {wellnessData.map((_entry, index) => (
-                      <Cell key={`cell-${index}`} fill={`hsl(var(--chart-${index + 1}))`} />
+                      <Cell key={`cell-${index}`} fill={`hsl(var(--chart-${(index % 5) + 1}))`} />
                     ))}
                   </Bar>
                 </BarChart>
