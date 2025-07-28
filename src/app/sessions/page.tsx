@@ -66,9 +66,10 @@ export default function SessionsPage() {
         <p className="text-muted-foreground mt-2 text-lg">Find your moment of peace in our nearby pods.</p>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:[&>:last-child:nth-child(3n-1)]:col-start-2">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {sessions.map((session, index) => (
-          <Card key={index} className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <Card key={index} className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300
+           lg:[&:nth-child(5)]:col-start-2">
             <div className="relative h-48 w-full">
               <Image src={session.image} alt={session.title} layout="fill" objectFit="cover" data-ai-hint={session.hint}/>
             </div>
