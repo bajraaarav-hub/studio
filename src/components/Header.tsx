@@ -13,7 +13,6 @@ const navLinks = [
   { href: '/sessions', label: 'Sessions' },
   { href: '/journal', label: 'Journal' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/custom-session', label: 'Custom Session' },
 ];
 
 export function Header() {
