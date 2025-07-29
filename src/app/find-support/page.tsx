@@ -46,11 +46,14 @@ const dummyClinics = [
 
 export default function FindSupportPage() {
   const [searchQuery, setSearchQuery] = useState('Mumbai');
+  const [mapQuery, setMapQuery] = useState('Mumbai');
   const [isLoading, setIsLoading] = useState(false);
   const [results, setResults] = useState<typeof dummyClinics>([]);
+  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
   const handleSearch = () => {
     setIsLoading(true);
+    setMapQuery(searchQuery);
     // Simulate API call
     setTimeout(() => {
       setResults(dummyClinics);
@@ -84,24 +87,28 @@ export default function FindSupportPage() {
                     {isLoading ? 'Searching...' : 'Search'}
                 </Button>
             </div>
-             <div className="flex-grow relative">
-                <Image 
-                    src="https://placehold.co/1200x800.png" 
-                    alt="Map of clinics" 
-                    fill
-                    style={{objectFit: 'cover'}}
-                    data-ai-hint="city map"
+             <div className="flex-grow relative bg-muted rounded-b-lg">
+                {apiKey ? (
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    loading="lazy"
+                    allowFullScreen
                     className="rounded-b-lg"
-                />
-                <div className="absolute inset-0 bg-black/20 flex items-center justify-center rounded-b-lg">
-                    <Card className="bg-background/80 backdrop-blur-sm">
-                        <CardContent className="p-6 text-center">
-                           <MapPin className="h-12 w-12 text-primary mx-auto mb-2"/>
-                           <p className="font-semibold">Map functionality is for demonstration.</p>
-                           <p className="text-sm text-muted-foreground">Enter a location to see simulated results.</p>
-                        </CardContent>
-                    </Card>
-                </div>
+                    src={`https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${encodeURIComponent(`${mapQuery} India`)}`}
+                  ></iframe>
+                ) : (
+                  <div className="absolute inset-0 bg-black/20 flex items-center justify-center rounded-b-lg">
+                      <Card className="bg-background/80 backdrop-blur-sm">
+                          <CardContent className="p-6 text-center">
+                            <MapPin className="h-12 w-12 text-primary mx-auto mb-2"/>
+                            <p className="font-semibold">Map functionality is disabled.</p>
+                            <p className="text-sm text-muted-foreground">Please provide a Google Maps API key in your .env file to enable this feature.</p>
+                          </CardContent>
+                      </Card>
+                  </div>
+                )}
             </div>
         </div>
 
