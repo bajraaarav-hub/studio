@@ -26,6 +26,7 @@ const defaultWellnessData = [
 export default function DashboardPage() {
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [wellnessData, setWellnessData] = useState(defaultWellnessData);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   useEffect(() => {
     try {
@@ -51,6 +52,12 @@ export default function DashboardPage() {
     }
   }, []);
 
+  const handleMoodSelect = (moodName: string) => {
+    setSelectedMood(moodName);
+    setIsAnimating(true);
+    setTimeout(() => setIsAnimating(false), 500); // Duration of the animation
+  }
+
   return (
     <div className="container mx-auto p-4 md:p-8 space-y-8 animate-fade-in">
       <div className="text-center">
@@ -71,9 +78,10 @@ export default function DashboardPage() {
                 variant={selectedMood === mood.name ? 'default' : 'outline'}
                 className={cn(
                   'flex-col h-24 w-24 rounded-lg transition-all transform hover:-translate-y-1',
-                   selectedMood === mood.name ? 'bg-primary/80 text-primary-foreground' : ''
+                   selectedMood === mood.name ? 'bg-primary/80 text-primary-foreground' : '',
+                   selectedMood === mood.name && isAnimating ? 'animate-pulse-once' : ''
                 )}
-                onClick={() => setSelectedMood(mood.name)}
+                onClick={() => handleMoodSelect(mood.name)}
               >
                 <mood.icon className={cn('h-10 w-10 mb-2', mood.color)} />
                 <span className="font-body">{mood.name}</span>
