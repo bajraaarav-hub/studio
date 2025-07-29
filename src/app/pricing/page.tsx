@@ -39,7 +39,7 @@ const plans = [
     features: [
       '15 Wellness Sessions/mo',
       'Advanced AI Insights & Coaching',
-      'Access to All Standard Session Types',
+      'Access to All Standard Session Types (Yoga, Meditation, Sound Healing)',
       'Priority Support & Pod Booking',
     ],
     icon: Zap,
@@ -54,7 +54,7 @@ const plans = [
       'Unlimited Wellness Sessions',
       'Personalized AI Coaching & VR Therapy',
       'On-demand Pod Booking',
-      'Access to Premium & Custom Sessions',
+      'Access to All Premium & Custom Sessions',
       '24/7 Priority Support',
     ],
     icon: Crown,
@@ -74,9 +74,11 @@ const featureMatrix = [
 export default function PricingPage() {
   const { toast } = useToast();
   const [selectedPlan, setSelectedPlan] = useState<(typeof plans)[0] | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const handleChoosePlanClick = (plan: (typeof plans)[0]) => {
     setSelectedPlan(plan);
+    setIsDialogOpen(true);
   };
 
   const handleConfirmBooking = () => {
@@ -85,7 +87,7 @@ export default function PricingPage() {
         title: 'Subscription Confirmed!',
         description: `You have successfully subscribed to the ${selectedPlan.name} plan. This is a demo.`,
     });
-    setSelectedPlan(null); // Close the dialog
+    setIsDialogOpen(false); // Close the dialog
   }
 
   return (
@@ -97,7 +99,15 @@ export default function PricingPage() {
       
       <div className="grid md:grid-cols-3 gap-8 mb-16">
         {plans.map((plan) => (
-          <Card key={plan.name} className={cn('flex flex-col shadow-lg transition-transform transform hover:scale-105', plan.popular && 'border-primary border-2 ring-4 ring-primary/10')}>
+          <Card 
+            key={plan.name} 
+            className={cn(
+                'flex flex-col shadow-lg transition-transform transform hover:scale-105 cursor-pointer', 
+                plan.popular && !selectedPlan && 'border-primary border-2 ring-4 ring-primary/10',
+                selectedPlan?.name === plan.name && 'border-primary border-2 ring-4 ring-primary/20'
+            )}
+            onClick={() => setSelectedPlan(plan)}
+           >
             {plan.popular && <div className="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold rounded-full">Most Popular</div>}
             <CardHeader className="items-center text-center">
               <plan.icon className="h-10 w-10 mb-2 text-primary" />
@@ -119,9 +129,9 @@ export default function PricingPage() {
               </ul>
             </CardContent>
             <CardFooter>
-              <Dialog open={selectedPlan?.name === plan.name} onOpenChange={(isOpen) => !isOpen && setSelectedPlan(null)}>
+              <Dialog open={isDialogOpen && selectedPlan?.name === plan.name} onOpenChange={(isOpen) => {if (!isOpen) setIsDialogOpen(false)}}>
                 <DialogTrigger asChild>
-                    <Button className="w-full" variant={plan.variant as any} onClick={() => handleChoosePlanClick(plan)}>
+                    <Button className="w-full" variant={plan.name === 'Pro' ? 'default' : 'outline'} onClick={() => handleChoosePlanClick(plan)}>
                         Choose Plan
                     </Button>
                 </DialogTrigger>
