@@ -20,13 +20,13 @@ import type { ServiceAddon } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 
 const serviceAddons: ServiceAddon[] = [
-  { id: 'yoga', name: 'Yoga', price: 250, icon: PersonStanding, description: 'Guided yoga flow to improve flexibility and strength.' },
-  { id: 'meditation', name: 'Meditation', price: 150, icon: Mic, description: 'Mindfulness meditation to calm your mind and spirit.' },
-  { id: 'sound-healing', name: 'Sound Healing', price: 200, icon: Music, description: 'Immersive sound bath with crystal bowls and chimes.' },
-  { id: 'biometric-feedback', name: 'Biometric Feedback', price: 100, icon: Scan, description: 'Track your heart rate, stress, and oxygen levels.' },
-  { id: 'ai-cbt-coaching', name: 'AI CBT Coaching', price: 180, icon: Bot, description: 'AI-driven cognitive behavioral therapy coaching.' },
-  { id: 'posture-correction', name: 'Posture Correction', price: 120, icon: Move, description: 'Visual cues and sensor-based posture analysis.' },
-  { id: 'vr-therapy', name: 'VR Nature Therapy', price: 300, icon: Glasses, description: 'Escape to calming virtual environments like beaches or forests.' },
+  { id: 'yoga', name: 'Yoga', price: 249, icon: PersonStanding, description: 'Guided yoga flow to improve flexibility and strength.' },
+  { id: 'meditation', name: 'Meditation', price: 149, icon: Mic, description: 'Mindfulness meditation to calm your mind and spirit.' },
+  { id: 'sound-healing', name: 'Sound Healing', price: 199, icon: Music, description: 'Immersive sound bath with crystal bowls and chimes.' },
+  { id: 'biometric-feedback', name: 'Biometric Feedback', price: 99, icon: Scan, description: 'Track your heart rate, stress, and oxygen levels.' },
+  { id: 'ai-cbt-coaching', name: 'AI CBT Coaching', price: 179, icon: Bot, description: 'AI-driven cognitive behavioral therapy coaching.' },
+  { id: 'posture-correction', name: 'Posture Correction', price: 119, icon: Move, description: 'Visual cues and sensor-based posture analysis.' },
+  { id: 'vr-therapy', name: 'VR Nature Therapy', price: 299, icon: Glasses, description: 'Escape to calming virtual environments like beaches or forests.' },
 ];
 
 const GST_RATE = 0.18;

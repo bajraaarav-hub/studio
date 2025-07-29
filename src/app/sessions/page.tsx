@@ -29,7 +29,7 @@ const sessions = [
     tags: ['Meditation', 'Beginner'],
     image: 'https://placehold.co/600x400.png',
     hint: 'yoga meditation',
-    price: 140,
+    price: 149,
     icon: Sprout
   },
   {
@@ -40,7 +40,7 @@ const sessions = [
     tags: ['Yoga', 'Relaxation'],
     image: 'https://placehold.co/600x400.png',
     hint: 'yoga mat',
-    price: 220,
+    price: 219,
     icon: HandHeart
   },
   {
@@ -51,7 +51,7 @@ const sessions = [
     tags: ['Sound Healing', 'All Levels'],
     image: 'https://placehold.co/600x400.png',
     hint: 'sound bath',
-    price: 180,
+    price: 179,
     icon: Waves
   },
   {
@@ -62,7 +62,7 @@ const sessions = [
     tags: ['Yoga', 'Intermediate'],
     image: 'https://placehold.co/600x400.png',
     hint: 'energetic yoga',
-    price: 240,
+    price: 239,
     icon: Wind
   },
   {
@@ -73,7 +73,7 @@ const sessions = [
     tags: ['Yoga', 'Meditation', 'Sound Healing', 'Advanced', 'VR', 'AI Coaching', 'Biometrics'],
     image: 'https://placehold.co/600x400.png',
     hint: 'holistic wellness',
-    price: 750,
+    price: 799,
     icon: Sparkles
   },
 ];
