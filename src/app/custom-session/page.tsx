@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { PersonStanding, Mic, Music, Bot, Scan, Move, Sparkles, Check, IndianRupee, Percent } from 'lucide-react';
+import { PersonStanding, Mic, Music, Bot, Scan, Move, Sparkles, Check, IndianRupee, Glasses } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -26,6 +26,7 @@ const serviceAddons: ServiceAddon[] = [
   { id: 'biometric-feedback', name: 'Biometric Feedback', price: 100, icon: Scan, description: 'Track your heart rate, stress, and oxygen levels.' },
   { id: 'ai-cbt-coaching', name: 'AI CBT Coaching', price: 180, icon: Bot, description: 'AI-driven cognitive behavioral therapy coaching.' },
   { id: 'posture-correction', name: 'Posture Correction', price: 120, icon: Move, description: 'Visual cues and sensor-based posture analysis.' },
+  { id: 'vr-therapy', name: 'VR Nature Therapy', price: 300, icon: Glasses, description: 'Escape to calming virtual environments like beaches or forests.' },
 ];
 
 const GST_RATE = 0.18;
