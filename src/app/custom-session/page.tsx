@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Yoga, Mic, Music, Bot, Scan, Move, Sparkles, Check, IndianRupee, Percent } from 'lucide-react';
+import { PersonStanding, Mic, Music, Bot, Scan, Move, Sparkles, Check, IndianRupee, Percent } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -20,7 +20,7 @@ import type { ServiceAddon } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 
 const serviceAddons: ServiceAddon[] = [
-  { id: 'yoga', name: 'Yoga', price: 250, icon: Yoga, description: 'Guided yoga flow to improve flexibility and strength.' },
+  { id: 'yoga', name: 'Yoga', price: 250, icon: PersonStanding, description: 'Guided yoga flow to improve flexibility and strength.' },
   { id: 'meditation', name: 'Meditation', price: 150, icon: Mic, description: 'Mindfulness meditation to calm your mind and spirit.' },
   { id: 'sound-healing', name: 'Sound Healing', price: 200, icon: Music, description: 'Immersive sound bath with crystal bowls and chimes.' },
   { id: 'biometric-feedback', name: 'Biometric Feedback', price: 100, icon: Scan, description: 'Track your heart rate, stress, and oxygen levels.' },
