@@ -10,9 +10,9 @@ import { cn } from '@/lib/utils';
 import type { JournalEntry } from '@/lib/types';
 
 const moodOptions = [
-  { name: 'Happy', icon: Smile, color: 'text-green-500' },
-  { name: 'Neutral', icon: Meh, color: 'text-yellow-500' },
-  { name: 'Sad', icon: Frown, color: 'text-blue-500' },
+  { name: 'Happy', icon: Smile, color: 'text-green-500', hoverColor: 'hover:bg-green-500/10 hover:border-green-500/50' },
+  { name: 'Neutral', icon: Meh, color: 'text-yellow-500', hoverColor: 'hover:bg-yellow-500/10 hover:border-yellow-500/50' },
+  { name: 'Sad', icon: Frown, color: 'text-blue-500', hoverColor: 'hover:bg-blue-500/10 hover:border-blue-500/50' },
 ];
 
 const defaultWellnessData = [
@@ -87,7 +87,7 @@ export default function DashboardPage() {
                     variant={selectedMood === mood.name ? 'default' : 'outline'}
                     className={cn(
                       'flex-col h-24 w-24 rounded-lg transition-all transform hover:-translate-y-1',
-                       selectedMood === mood.name ? 'bg-primary/80 text-primary-foreground' : '',
+                       selectedMood === mood.name ? 'bg-primary/80 text-primary-foreground' : mood.hoverColor,
                        selectedMood === mood.name && isAnimating ? 'animate-pulse-once' : ''
                     )}
                     onClick={() => handleMoodSelect(mood.name)}
