@@ -153,7 +153,7 @@ export default function SessionsPage() {
           <Card key={index} className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 w-full max-w-sm
            lg:[&:nth-child(5)]:col-span-1 lg:[&:nth-child(5)]:col-start-2 lg:[&:nth-child(5)]:max-w-md">
             <div className="relative h-48 w-full">
-              <Image src={`${session.image.replace('.png', '')}.png`} alt={session.title} layout="fill" objectFit="cover" data-ai-hint={session.hint}/>
+              <Image src={`${session.image.replace('.png', '')}.png`} alt={session.title} fill style={{objectFit: 'cover'}} data-ai-hint={session.hint}/>
             </div>
             <CardHeader>
               <CardTitle className="font-headline text-2xl flex items-center"><session.icon className="mr-2 h-6 w-6 text-primary" />{session.title}</CardTitle>
