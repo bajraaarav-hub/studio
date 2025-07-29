@@ -2,12 +2,15 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { Smile, Meh, Frown, Sparkles, BookOpen, CheckCircle } from 'lucide-react';
+import { Smile, Meh, Frown, Sparkles, BookOpen, CheckCircle, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import type { JournalEntry } from '@/lib/types';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Textarea } from '@/components/ui/textarea';
+import { Separator } from '@/components/ui/separator';
 
 const moodOptions = [
   { name: 'Happy', icon: Smile, color: 'text-green-500', hoverColor: 'hover:bg-green-500/10 hover:border-green-500/50' },
@@ -22,6 +25,11 @@ const defaultWellnessData = [
   { name: 'Oxygen', value: 0, unit: '%' },
   { name: 'Cholesterol', value: 0, unit: 'mg/dL' },
   { name: 'Stress', value: 0, unit: '/100' },
+];
+
+const initialReviews = [
+  { name: 'Alex', initials: 'A', comment: 'Soul Stretch has been a game-changer for my daily mindfulness. The AI reflections are so insightful!' },
+  { name: 'Priya', initials: 'P', comment: 'Love the variety of sessions available. The booking process is seamless.' },
 ];
 
 // This is a mock function to simulate fetching data from a shared backend.
@@ -60,6 +68,9 @@ export default function DashboardPage() {
   const [isAnimating, setIsAnimating] = useState(false);
   const [showMoodCard, setShowMoodCard] = useState(true);
   const [isLoadingData, setIsLoadingData] = useState(true);
+  const [reviews, setReviews] = useState(initialReviews);
+  const [newReview, setNewReview] = useState('');
+
 
   useEffect(() => {
     const loadData = async () => {
@@ -79,6 +90,15 @@ export default function DashboardPage() {
     }, 300); // Start fade out after pulse
     setTimeout(() => setIsAnimating(false), 800); // Animation duration
   }
+  
+  const handleReviewSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newReview.trim()) {
+      setReviews(prev => [{ name: 'You', initials: 'Y', comment: newReview }, ...prev]);
+      setNewReview('');
+    }
+  };
+
 
   return (
     <div className="container mx-auto p-4 md:p-8 space-y-8 animate-fade-in">
@@ -194,6 +214,44 @@ export default function DashboardPage() {
             </Card>
         </div>
       </div>
+      
+      <Separator />
+
+      <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle className="font-headline text-2xl flex items-center">
+            <MessageSquare className="mr-2 h-6 w-6 text-primary" />
+            Community Feedback
+          </CardTitle>
+          <CardDescription>See what others are saying about their journey.</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <form onSubmit={handleReviewSubmit} className="flex flex-col gap-4 mb-6">
+                <Textarea 
+                    placeholder="Share your experience or thoughts..."
+                    value={newReview}
+                    onChange={(e) => setNewReview(e.target.value)}
+                    rows={3}
+                />
+                <Button type="submit" className="self-end">Post Comment</Button>
+            </form>
+            <div className="space-y-4">
+                {reviews.map((review, index) => (
+                    <div key={index} className="flex items-start gap-4">
+                        <Avatar>
+                            <AvatarFallback>{review.initials}</AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                            <p className="font-semibold">{review.name}</p>
+                            <p className="text-muted-foreground">{review.comment}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
+
+    
