@@ -131,7 +131,7 @@ export default function SessionsPage() {
                         <p className="text-3xl font-bold font-headline">₹600 – ₹800/hr</p>
                       </div>
                       <RadioGroup defaultValue="card">
-                        <label className="font-body text-base">Payment Method</label>
+                        <div className="font-body text-base">Payment Method</div>
                         <div className="space-y-2 mt-2">
                           <div className="flex items-center space-x-2">
                              <RadioGroupItem value="card" id="card" />
