@@ -1,8 +1,9 @@
+
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { HeartPulse, Menu, User } from 'lucide-react';
+import { HeartPulse, Menu, User, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -12,6 +13,7 @@ const navLinks = [
   { href: '/sessions', label: 'Sessions' },
   { href: '/journal', label: 'Journal' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/find-support', label: 'Find Support', icon: MapPin },
 ];
 
 export function Header() {
@@ -19,15 +21,16 @@ export function Header() {
 
   const NavLinks = ({ className }: { className?: string }) => (
     <nav className={cn('flex items-center space-x-4 lg:space-x-6', className)}>
-      {navLinks.map(({ href, label }) => (
+      {navLinks.map(({ href, label, icon: Icon }) => (
         <Link
           key={href}
           href={href}
           className={cn(
-            'text-sm font-medium transition-colors hover:text-primary',
+            'text-sm font-medium transition-colors hover:text-primary flex items-center gap-2',
             pathname === href ? 'text-primary' : 'text-muted-foreground'
           )}
         >
+          {Icon && <Icon className="h-4 w-4" />}
           {label}
         </Link>
       ))}

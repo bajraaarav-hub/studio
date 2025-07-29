@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -13,6 +14,8 @@ import {
   Loader2,
   BrainCircuit,
   Lock,
+  AlertTriangle,
+  MapPin,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -43,6 +46,8 @@ import { useToast } from '@/hooks/use-toast';
 import { getReflection } from './actions';
 import type { JournalEntry } from '@/lib/types';
 import { Progress } from '@/components/ui/progress';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import Link from 'next/link';
 
 const journalFormSchema = z.object({
   journalEntry: z.string().min(10, { message: 'Journal entry must be at least 10 characters long.' }),
@@ -54,6 +59,8 @@ const journalFormSchema = z.object({
 });
 
 type JournalFormValues = z.infer<typeof journalFormSchema>;
+
+const STRESS_THRESHOLD = 75;
 
 export default function JournalPage() {
   const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
@@ -225,6 +232,18 @@ export default function JournalPage() {
                     </div>
                   </AccordionTrigger>
                   <AccordionContent className="px-6 pb-6">
+                     {entry.reflection && entry.reflection.stressLevel > STRESS_THRESHOLD && (
+                       <Alert variant="destructive" className="mb-4">
+                         <AlertTriangle className="h-4 w-4" />
+                         <AlertTitle>High Stress Level Detected</AlertTitle>
+                         <AlertDescription>
+                           Your reflection indicates a high level of stress. It might be helpful to connect with a professional.
+                           <Button asChild variant="link" className="p-0 h-auto ml-1">
+                                <Link href="/find-support">Find support near you.</Link>
+                           </Button>
+                         </AlertDescription>
+                       </Alert>
+                     )}
                     <Card>
                       <CardHeader>
                         <CardTitle className="font-headline">Your Thoughts</CardTitle>
