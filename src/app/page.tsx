@@ -1,7 +1,8 @@
+
 "use client";
 import React, { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { Smile, Meh, Frown, Sparkles, BookOpen } from 'lucide-react';
+import { Smile, Meh, Frown, Sparkles, BookOpen, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Link from 'next/link';
@@ -27,6 +28,7 @@ export default function DashboardPage() {
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [wellnessData, setWellnessData] = useState(defaultWellnessData);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [showMoodCard, setShowMoodCard] = useState(true);
 
   useEffect(() => {
     try {
@@ -55,7 +57,10 @@ export default function DashboardPage() {
   const handleMoodSelect = (moodName: string) => {
     setSelectedMood(moodName);
     setIsAnimating(true);
-    setTimeout(() => setIsAnimating(false), 500); // Duration of the animation
+    setTimeout(() => {
+        setShowMoodCard(false);
+    }, 300); // Start fade out after pulse
+    setTimeout(() => setIsAnimating(false), 800); // Animation duration
   }
 
   return (
@@ -65,31 +70,46 @@ export default function DashboardPage() {
         <p className="text-muted-foreground mt-2 text-lg">Your personal space for reflection and growth.</p>
       </div>
       
-      <Card className="shadow-lg transition-transform transform hover:scale-[1.01]">
-        <CardHeader>
-          <CardTitle className="font-headline text-2xl">How are you feeling today?</CardTitle>
-          <CardDescription>Select a mood to help track your emotional wellness.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex justify-center space-x-4">
-            {moodOptions.map((mood) => (
-              <Button
-                key={mood.name}
-                variant={selectedMood === mood.name ? 'default' : 'outline'}
-                className={cn(
-                  'flex-col h-24 w-24 rounded-lg transition-all transform hover:-translate-y-1',
-                   selectedMood === mood.name ? 'bg-primary/80 text-primary-foreground' : '',
-                   selectedMood === mood.name && isAnimating ? 'animate-pulse-once' : ''
-                )}
-                onClick={() => handleMoodSelect(mood.name)}
-              >
-                <mood.icon className={cn('h-10 w-10 mb-2', mood.color)} />
-                <span className="font-body">{mood.name}</span>
-              </Button>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+      {showMoodCard ? (
+          <Card className={cn(
+            "shadow-lg transition-all duration-500 ease-out transform",
+            isAnimating ? "animate-fade-out-down" : "animate-fade-in"
+          )}>
+            <CardHeader>
+              <CardTitle className="font-headline text-2xl">How are you feeling today?</CardTitle>
+              <CardDescription>Select a mood to help track your emotional wellness.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="flex justify-center space-x-4">
+                {moodOptions.map((mood) => (
+                  <Button
+                    key={mood.name}
+                    variant={selectedMood === mood.name ? 'default' : 'outline'}
+                    className={cn(
+                      'flex-col h-24 w-24 rounded-lg transition-all transform hover:-translate-y-1',
+                       selectedMood === mood.name ? 'bg-primary/80 text-primary-foreground' : '',
+                       selectedMood === mood.name && isAnimating ? 'animate-pulse-once' : ''
+                    )}
+                    onClick={() => handleMoodSelect(mood.name)}
+                    disabled={isAnimating}
+                  >
+                    <mood.icon className={cn('h-10 w-10 mb-2', mood.color)} />
+                    <span className="font-body">{mood.name}</span>
+                  </Button>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+      ) : (
+         <Card className="shadow-lg animate-fade-in bg-accent/20">
+            <CardContent className="p-6 flex flex-col items-center justify-center text-center">
+                <CheckCircle className="h-12 w-12 text-green-500 mb-4" />
+                <CardTitle className="font-headline text-2xl">Thank You!</CardTitle>
+                <CardDescription>Your mood for today has been recorded.</CardDescription>
+            </CardContent>
+        </Card>
+      )}
+
 
       <div className="grid md:grid-cols-2 gap-8">
         <Card className="shadow-lg transition-transform transform hover:scale-[1.01]">
