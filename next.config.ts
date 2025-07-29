@@ -1,4 +1,7 @@
 import type {NextConfig} from 'next';
+import { config } from 'dotenv';
+
+config(); // This loads the .env file
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -18,6 +21,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  env: {
+    GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+  }
 };
 
 export default nextConfig;
