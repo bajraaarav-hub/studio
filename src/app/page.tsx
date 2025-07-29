@@ -24,34 +24,51 @@ const defaultWellnessData = [
   { name: 'Stress', value: 0, unit: '/100' },
 ];
 
+// This is a mock function to simulate fetching data from a shared backend.
+// In a real application, this would make an API call to your backend or directly to Firestore.
+const fetchLatestWellnessData = async () => {
+    console.log("Fetching data from external source...");
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    // In a real app, this data would come from your shared database (e.g., Firestore)
+    // and would be linked to the logged-in user.
+    // For this demo, we'll return some realistic sample data.
+    const sampleData = {
+        bloodPressure: '118/76',
+        heartRate: 68,
+        oxygenLevel: 99,
+        cholesterolLevel: 160,
+        stressLevel: 35,
+    };
+    
+    const [systolic, diastolic] = sampleData.bloodPressure.split('/').map(Number);
+    return [
+      { name: 'Systolic', value: systolic || 0, unit: 'mmHg' },
+      { name: 'Diastolic', value: diastolic || 0, unit: 'mmHg' },
+      { name: 'Heart Rate', value: sampleData.heartRate, unit: 'bpm' },
+      { name: 'Oxygen', value: sampleData.oxygenLevel, unit: '%' },
+      { name: 'Cholesterol', value: sampleData.cholesterolLevel, unit: 'mg/dL' },
+      { name: 'Stress', value: sampleData.stressLevel, unit: '/100' },
+    ];
+};
+
+
 export default function DashboardPage() {
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [wellnessData, setWellnessData] = useState(defaultWellnessData);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showMoodCard, setShowMoodCard] = useState(true);
+  const [isLoadingData, setIsLoadingData] = useState(true);
 
   useEffect(() => {
-    try {
-      const storedEntries = localStorage.getItem('journalEntries');
-      if (storedEntries) {
-        const parsedEntries: JournalEntry[] = JSON.parse(storedEntries);
-        if (parsedEntries.length > 0) {
-          const latestEntry = parsedEntries[0];
-          const [systolic, diastolic] = latestEntry.input.bloodPressure.split('/').map(Number);
-          const newWellnessData = [
-            { name: 'Systolic', value: systolic || 0, unit: 'mmHg' },
-            { name: 'Diastolic', value: diastolic || 0, unit: 'mmHg' },
-            { name: 'Heart Rate', value: latestEntry.input.heartRate, unit: 'bpm' },
-            { name: 'Oxygen', value: latestEntry.input.oxygenLevel, unit: '%' },
-            { name: 'Cholesterol', value: latestEntry.input.cholesterolLevel, unit: 'mg/dL' },
-            { name: 'Stress', value: latestEntry.reflection?.stressLevel ?? 0, unit: '/100' },
-          ];
-          setWellnessData(newWellnessData);
-        }
-      }
-    } catch (error) {
-        console.error("Failed to parse journal entries from localStorage", error);
+    const loadData = async () => {
+        setIsLoadingData(true);
+        const data = await fetchLatestWellnessData();
+        setWellnessData(data);
+        setIsLoadingData(false);
     }
+    loadData();
   }, []);
 
   const handleMoodSelect = (moodName: string) => {
@@ -118,29 +135,35 @@ export default function DashboardPage() {
             <CardDescription>A summary of your key health metrics from your latest journal entry.</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={wellnessData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                  <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tick={false} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'hsl(var(--background))',
-                      borderColor: 'hsl(var(--border))',
-                      borderRadius: 'var(--radius)',
-                    }}
-                    labelStyle={{ color: 'hsl(var(--foreground))' }}
-                     formatter={(value, name, props) => [`${value} ${props.payload.unit}`, props.payload.name]}
-                  />
-                  <Bar dataKey="value" radius={[4, 4, 0, 0]}>
-                    {wellnessData.map((_entry, index) => (
-                      <Cell key={`cell-${index}`} fill={`hsl(var(--chart-${(index % 5) + 1}))`} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+            {isLoadingData ? (
+                <div className="h-64 flex items-center justify-center text-muted-foreground">
+                    <p>Loading wellness data...</p>
+                </div>
+            ) : (
+                <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={wellnessData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tick={false} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <Tooltip
+                        contentStyle={{
+                        backgroundColor: 'hsl(var(--background))',
+                        borderColor: 'hsl(var(--border))',
+                        borderRadius: 'var(--radius)',
+                        }}
+                        labelStyle={{ color: 'hsl(var(--foreground))' }}
+                        formatter={(value, name, props) => [`${value} ${props.payload.unit}`, props.payload.name]}
+                    />
+                    <Bar dataKey="value" radius={[4, 4, 0, 0]}>
+                        {wellnessData.map((_entry, index) => (
+                        <Cell key={`cell-${index}`} fill={`hsl(var(--chart-${(index % 5) + 1}))`} />
+                        ))}
+                    </Bar>
+                    </BarChart>
+                </ResponsiveContainer>
+                </div>
+            )}
           </CardContent>
         </Card>
 
