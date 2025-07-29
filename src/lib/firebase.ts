@@ -1,13 +1,12 @@
-
 import { initializeApp, getApps, getApp } from 'firebase/app';
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  apiKey: "AIzaSyA3xFN9DS0fAgxNIzCDiI-d5qXHBaEy1nQ",
+  authDomain: "soul-stretch-c2om0.firebaseapp.com",
+  projectId: "soul-stretch-c2om0",
+  storageBucket: "soul-stretch-c2om0.firebasestorage.app",
+  messagingSenderId: "217949442258",
+  appId: "1:217949442258:web:86e3dcb199dbe952a79d0b",
 };
 
 // Initialize Firebase
