@@ -2,7 +2,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { Smile, Meh, Frown, Sparkles, BookOpen, CheckCircle, MessageSquare } from 'lucide-react';
+import { Smile, Meh, Frown, Sparkles, BookOpen, CheckCircle, MessageSquare, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Link from 'next/link';
@@ -28,8 +28,8 @@ const defaultWellnessData = [
 ];
 
 const initialReviews = [
-  { name: 'Alex', initials: 'A', comment: 'Soul Stretch has been a game-changer for my daily mindfulness. The AI reflections are so insightful!' },
-  { name: 'Priya', initials: 'P', comment: 'Love the variety of sessions available. The booking process is seamless.' },
+  { name: 'Alex', initials: 'A', comment: 'Soul Stretch has been a game-changer for my daily mindfulness. The AI reflections are so insightful!', rating: 5 },
+  { name: 'Priya', initials: 'P', comment: 'Love the variety of sessions available. The booking process is seamless.', rating: 4 },
 ];
 
 // This is a mock function to simulate fetching data from a shared backend.
@@ -70,6 +70,8 @@ export default function DashboardPage() {
   const [isLoadingData, setIsLoadingData] = useState(true);
   const [reviews, setReviews] = useState(initialReviews);
   const [newReview, setNewReview] = useState('');
+  const [newRating, setNewRating] = useState(0);
+  const [hoverRating, setHoverRating] = useState(0);
 
 
   useEffect(() => {
@@ -93,9 +95,10 @@ export default function DashboardPage() {
   
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (newReview.trim()) {
-      setReviews(prev => [{ name: 'You', initials: 'Y', comment: newReview }, ...prev]);
+    if (newReview.trim() && newRating > 0) {
+      setReviews(prev => [{ name: 'You', initials: 'Y', comment: newReview, rating: newRating }, ...prev]);
       setNewReview('');
+      setNewRating(0);
     }
   };
 
@@ -227,23 +230,52 @@ export default function DashboardPage() {
         </CardHeader>
         <CardContent>
             <form onSubmit={handleReviewSubmit} className="flex flex-col gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium">Your Rating:</span>
+                    <div className="flex">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                        <Star
+                            key={star}
+                            className={cn(
+                            'h-6 w-6 cursor-pointer transition-colors',
+                            (hoverRating || newRating) >= star ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'
+                            )}
+                            onClick={() => setNewRating(star)}
+                            onMouseEnter={() => setHoverRating(star)}
+                            onMouseLeave={() => setHoverRating(0)}
+                        />
+                        ))}
+                    </div>
+                </div>
                 <Textarea 
                     placeholder="Share your experience or thoughts..."
                     value={newReview}
                     onChange={(e) => setNewReview(e.target.value)}
                     rows={3}
                 />
-                <Button type="submit" className="self-end">Post Comment</Button>
+                <Button type="submit" className="self-end" disabled={!newReview.trim() || newRating === 0}>
+                    Post Comment
+                </Button>
             </form>
-            <div className="space-y-4">
+            <div className="space-y-6">
                 {reviews.map((review, index) => (
                     <div key={index} className="flex items-start gap-4">
                         <Avatar>
                             <AvatarFallback>{review.initials}</AvatarFallback>
                         </Avatar>
                         <div className="flex-1">
-                            <p className="font-semibold">{review.name}</p>
-                            <p className="text-muted-foreground">{review.comment}</p>
+                            <div className="flex items-center justify-between">
+                                <p className="font-semibold">{review.name}</p>
+                                <div className="flex items-center">
+                                    {[...Array(5)].map((_, i) => (
+                                        <Star key={i} className={cn(
+                                            "h-4 w-4",
+                                            i < review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'
+                                        )} />
+                                    ))}
+                                </div>
+                            </div>
+                            <p className="text-muted-foreground mt-1">{review.comment}</p>
                         </div>
                     </div>
                 ))}
