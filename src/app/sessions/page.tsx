@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Clock, MapPin, Wind, Bot, Scan, Glasses, IndianRupee, Sparkles } from 'lucide-react';
+import { Clock, MapPin, Wind, Bot, Scan, Glasses, IndianRupee, Sparkles, Sprout, HandHeart, Waves } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -17,6 +17,8 @@ import {
 } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Label } from '@/components/ui/label';
 
 const sessions = [
   {
@@ -25,9 +27,10 @@ const sessions = [
     location: 'Tranquility Pod A',
     time: '8:00 AM - 8:45 AM',
     tags: ['Meditation', 'Beginner'],
-    image: 'https://placehold.co/600x400',
+    image: 'https://placehold.co/600x400.png',
     hint: 'yoga meditation',
     price: 140,
+    icon: Sprout
   },
   {
     title: 'Restorative Yoga Flow',
@@ -35,9 +38,10 @@ const sessions = [
     location: 'Serenity Pod C',
     time: '12:30 PM - 1:30 PM',
     tags: ['Yoga', 'Relaxation'],
-    image: 'https://placehold.co/600x400',
+    image: 'https://placehold.co/600x400.png',
     hint: 'yoga mat',
     price: 220,
+    icon: HandHeart
   },
   {
     title: 'Sound Bath Healing',
@@ -45,9 +49,10 @@ const sessions = [
     location: 'Harmony Pod B',
     time: '6:00 PM - 7:00 PM',
     tags: ['Sound Healing', 'All Levels'],
-    image: 'https://placehold.co/600x400',
+    image: 'https://placehold.co/600x400.png',
     hint: 'sound bath',
     price: 180,
+    icon: Waves
   },
   {
     title: 'Vinyasa Power Hour',
@@ -55,9 +60,10 @@ const sessions = [
     location: 'Serenity Pod C',
     time: '7:00 PM - 8:00 PM',
     tags: ['Yoga', 'Intermediate'],
-    image: 'https://placehold.co/600x400',
+    image: 'https://placehold.co/600x400.png',
     hint: 'energetic yoga',
     price: 240,
+    icon: Wind
   },
   {
     title: 'Holistic Wellness Fusion',
@@ -65,13 +71,14 @@ const sessions = [
     location: 'Zenith Pod D',
     time: '3:00 PM - 4:30 PM',
     tags: ['Yoga', 'Meditation', 'Sound Healing', 'Advanced', 'VR', 'AI Coaching', 'Biometrics'],
-    image: 'https://placehold.co/600x400',
+    image: 'https://placehold.co/600x400.png',
     hint: 'holistic wellness',
     price: 750,
+    icon: Sparkles
   },
 ];
 
-const icons = {
+const icons: { [key: string]: React.ReactElement } = {
   'VR': <Glasses className="h-4 w-4 mr-2" />,
   'AI Coaching': <Bot className="h-4 w-4 mr-2" />,
   'Biometrics': <Scan className="h-4 w-4 mr-2" />,
@@ -79,14 +86,18 @@ const icons = {
 
 export default function SessionsPage() {
   const { toast } = useToast();
-  const [open, setOpen] = useState(false);
+  const [selectedSession, setSelectedSession] = useState<(typeof sessions)[0] | null>(null);
+
+  const handleBookNowClick = (session: (typeof sessions)[0]) => {
+    setSelectedSession(session);
+  };
 
   const handleConfirmBooking = () => {
     toast({
         title: 'Booking Confirmed!',
         description: 'Your session has been booked. This is a demo and no payment was processed.',
     });
-    setOpen(false);
+    setSelectedSession(null); // Close the dialog
   }
 
   return (
@@ -96,15 +107,15 @@ export default function SessionsPage() {
         <p className="text-muted-foreground mt-2 text-lg">Find your moment of peace in our nearby pods.</p>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
         {sessions.map((session, index) => (
-          <Card key={index} className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300
-           lg:[&:nth-child(5)]:col-start-2">
+          <Card key={index} className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 w-full max-w-sm
+           lg:[&:nth-child(5)]:col-span-1 lg:[&:nth-child(5)]:col-start-2 lg:[&:nth-child(5)]:max-w-md">
             <div className="relative h-48 w-full">
               <Image src={session.image} alt={session.title} layout="fill" objectFit="cover" data-ai-hint={session.hint}/>
             </div>
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">{session.title}</CardTitle>
+              <CardTitle className="font-headline text-2xl flex items-center"><session.icon className="mr-2 h-6 w-6 text-primary" />{session.title}</CardTitle>
               <div className="flex flex-wrap gap-2 pt-2">
                 {session.tags.map(tag => (
                   <Badge key={tag} variant={Object.keys(icons).includes(tag) ? "default" : "secondary"} className="flex items-center">
@@ -133,9 +144,9 @@ export default function SessionsPage() {
               </div>
             </CardContent>
             <CardFooter>
-                <Dialog open={open} onOpenChange={setOpen}>
+                <Dialog open={selectedSession?.title === session.title} onOpenChange={(isOpen) => !isOpen && setSelectedSession(null)}>
                   <DialogTrigger asChild>
-                    <Button className="w-full">
+                    <Button className="w-full" onClick={() => handleBookNowClick(session)}>
                       <Wind className="mr-2 h-4 w-4" /> Book Now
                     </Button>
                   </DialogTrigger>
@@ -148,24 +159,47 @@ export default function SessionsPage() {
                     </DialogHeader>
                     <div className="py-4">
                       <div className="space-y-2">
-                        <h3 className="font-headline text-lg">{session.title}</h3>
+                        <h3 className="font-headline text-lg">{selectedSession?.title}</h3>
                         <div className="flex items-center text-muted-foreground">
                             <MapPin className="h-4 w-4 mr-2" />
-                            <span>{session.location}</span>
+                            <span>{selectedSession?.location}</span>
                         </div>
                         <div className="flex items-center text-muted-foreground">
                             <Clock className="h-4 w-4 mr-2" />
-                            <span>{session.time}</span>
+                            <span>{selectedSession?.time}</span>
                         </div>
                       </div>
                        <div className="border-t my-4"></div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-muted-foreground">Price</span>
-                        <div className="flex items-center font-bold text-xl">
-                            <IndianRupee className="h-5 w-5 mr-1" />
-                            <span>{session.price.toFixed(2)}</span>
+                        {selectedSession?.title === 'Holistic Wellness Fusion' ? (
+                        <div>
+                            <div className="flex justify-between items-center mb-4">
+                               <span className="text-lg font-bold">Price</span>
+                               <span className="text-lg font-bold">₹600 – ₹800/hr</span>
+                            </div>
+                            <RadioGroup defaultValue="upi">
+                              <div className="flex items-center space-x-2">
+                                <RadioGroupItem value="upi" id="upi" />
+                                <Label htmlFor="upi">UPI</Label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <RadioGroupItem value="card" id="card" />
+                                <Label htmlFor="card">Card</Label>
+                              </div>
+                               <div className="flex items-center space-x-2">
+                                <RadioGroupItem value="netbanking" id="netbanking" />
+                                <Label htmlFor="netbanking">Net Banking</Label>
+                              </div>
+                            </RadioGroup>
                         </div>
-                      </div>
+                        ) : (
+                          <div className="flex justify-between items-center">
+                            <span className="text-muted-foreground">Price</span>
+                            <div className="flex items-center font-bold text-xl">
+                                <IndianRupee className="h-5 w-5 mr-1" />
+                                <span>{selectedSession?.price.toFixed(2)}</span>
+                            </div>
+                          </div>
+                        )}
                     </div>
                     <DialogFooter>
                       <Button onClick={handleConfirmBooking} className="w-full">
