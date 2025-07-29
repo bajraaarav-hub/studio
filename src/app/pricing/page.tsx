@@ -22,9 +22,9 @@ const plans = [
   {
     name: 'Essential',
     price: '499',
-    description: 'Perfect for getting started with our core wellness services.',
+    description: 'Perfect for getting started with core wellness sessions like Yoga and Meditation.',
     features: [
-      '5 Wellness Sessions/mo',
+      '5 Wellness Sessions/mo (Yoga & Meditation)',
       'Daily Journaling & AI Reflection',
       'Access to Meditation & Yoga Sessions',
       'Community Access',
@@ -35,11 +35,11 @@ const plans = [
   {
     name: 'Pro',
     price: '999',
-    description: 'For those committed to a deeper wellness practice.',
+    description: 'For those committed to a deeper practice with access to all our standard sessions.',
     features: [
       '15 Wellness Sessions/mo',
       'Advanced AI Insights & Coaching',
-      'Access to All Session Types',
+      'Access to All Standard Session Types',
       'Priority Support & Pod Booking',
     ],
     icon: Zap,
@@ -49,12 +49,12 @@ const plans = [
   {
     name: 'Unlimited',
     price: '2499',
-    description: 'The ultimate, all-access wellness experience.',
+    description: 'The ultimate, all-access experience including premium and custom-built sessions.',
     features: [
       'Unlimited Wellness Sessions',
-      'Personalized AI Coaching',
+      'Personalized AI Coaching & VR Therapy',
       'On-demand Pod Booking',
-      'Access to Premium Workshops',
+      'Access to Premium & Custom Sessions',
       '24/7 Priority Support',
     ],
     icon: Crown,
@@ -65,8 +65,8 @@ const plans = [
 const featureMatrix = [
     { feature: 'Wellness Sessions/mo', essential: '5', pro: '15', unlimited: 'Unlimited' },
     { feature: 'Journaling', essential: true, pro: true, unlimited: true },
-    { feature: 'AI Reflections', essential: 'Basic', pro: 'Advanced', unlimited: 'Personalized' },
-    { feature: 'Session Access', essential: 'Yoga & Meditation', pro: 'All Types', unlimited: 'All + Workshops' },
+    { feature: 'AI Reflections', essential: 'Basic', pro: 'Advanced', unlimited: 'Personalized Coaching' },
+    { feature: 'Session Access', essential: 'Yoga & Meditation', pro: 'All Standard Types', unlimited: 'All Premium & Custom' },
     { feature: 'Pod Booking', essential: false, pro: true, unlimited: 'On-demand' },
     { feature: 'Support', essential: 'Standard', pro: 'Priority', unlimited: '24/7 Priority' },
 ];
