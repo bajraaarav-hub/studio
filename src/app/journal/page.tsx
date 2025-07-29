@@ -96,11 +96,12 @@ export default function JournalPage() {
       oxygenLevel: 98,
       cholesterolLevel: 150,
     },
-    disabled: hasSubmittedToday,
   });
   
   useEffect(() => {
-    form.reset(undefined, { keepValues: true, keepDirty: true, keepDefaultValues: true });
+    if (hasSubmittedToday) {
+      form.reset();
+    }
   }, [hasSubmittedToday, form]);
 
   const onSubmit: SubmitHandler<JournalFormValues> = async (data) => {
@@ -163,7 +164,7 @@ export default function JournalPage() {
                         <FormItem>
                           <FormLabel>Today's Thoughts</FormLabel>
                           <FormControl>
-                            <Textarea placeholder="How was your day? What's on your mind?" {...field} rows={5} />
+                            <Textarea placeholder="How was your day? What's on your mind?" {...field} rows={5} disabled={hasSubmittedToday} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -176,7 +177,7 @@ export default function JournalPage() {
                         <FormItem>
                           <FormLabel>Current Mood</FormLabel>
                           <FormControl>
-                            <Input placeholder="e.g., Grateful, Anxious, Hopeful" {...field} />
+                            <Input placeholder="e.g., Grateful, Anxious, Hopeful" {...field} disabled={hasSubmittedToday} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -184,19 +185,19 @@ export default function JournalPage() {
                     />
                     <div className="grid grid-cols-2 gap-4">
                       <FormField control={form.control} name="heartRate" render={({ field }) => (
-                        <FormItem><FormLabel><Heart className="inline h-4 w-4 mr-1"/>Heart Rate</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                        <FormItem><FormLabel><Heart className="inline h-4 w-4 mr-1"/>Heart Rate</FormLabel><FormControl><Input type="number" {...field} disabled={hasSubmittedToday} /></FormControl><FormMessage /></FormItem>
                       )} />
                       <FormField control={form.control} name="bloodPressure" render={({ field }) => (
-                        <FormItem><FormLabel><Droplets className="inline h-4 w-4 mr-1"/>Blood Pressure</FormLabel><FormControl><Input placeholder="120/80" {...field} /></FormControl><FormMessage /></FormItem>
+                        <FormItem><FormLabel><Droplets className="inline h-4 w-4 mr-1"/>Blood Pressure</FormLabel><FormControl><Input placeholder="120/80" {...field} disabled={hasSubmittedToday} /></FormControl><FormMessage /></FormItem>
                       )} />
                       <FormField control={form.control} name="oxygenLevel" render={({ field }) => (
-                        <FormItem><FormLabel><AirVent className="inline h-4 w-4 mr-1"/>Oxygen</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                        <FormItem><FormLabel><AirVent className="inline h-4 w-4 mr-1"/>Oxygen</FormLabel><FormControl><Input type="number" {...field} disabled={hasSubmittedToday} /></FormControl><FormMessage /></FormItem>
                       )} />
                       <FormField control={form.control} name="cholesterolLevel" render={({ field }) => (
-                        <FormItem><FormLabel><BrainCircuit className="inline h-4 w-4 mr-1"/>Cholesterol</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                        <FormItem><FormLabel><BrainCircuit className="inline h-4 w-4 mr-1"/>Cholesterol</FormLabel><FormControl><Input type="number" {...field} disabled={hasSubmittedToday} /></FormControl><FormMessage /></FormItem>
                       )} />
                     </div>
-                    <Button type="submit" disabled={isLoading} className="w-full">
+                    <Button type="submit" disabled={isLoading || hasSubmittedToday} className="w-full">
                       {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
                       Generate Reflection
                     </Button>
