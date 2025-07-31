@@ -13,9 +13,24 @@ import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 
 const moodOptions = [
-  { name: 'Happy', icon: Smile, color: 'text-green-500', hoverColor: 'hover:bg-green-500/10 hover:border-green-500/50', bgColor: 'bg-green-500/10' },
-  { name: 'Neutral', icon: Meh, color: 'text-yellow-500', hoverColor: 'hover:bg-yellow-500/10 hover:border-yellow-500/50', bgColor: 'bg-yellow-500/10' },
-  { name: 'Sad', icon: Frown, color: 'text-blue-500', hoverColor: 'hover:bg-blue-500/10 hover:border-blue-500/50', bgColor: 'bg-blue-500/10' },
+  { name: 'Happy', icon: Smile, color: 'text-green-500', hoverColor: 'hover:bg-green-500/10 hover:border-green-500/50', bgColor: 'bg-green-500/10', dialogues: [
+      "It's wonderful to see you shining today!",
+      "Your happiness is contagious. Keep that glow!",
+      "Fantastic! Let's make today even better.",
+      "So glad you're feeling great. Your positivity is powerful."
+  ]},
+  { name: 'Neutral', icon: Meh, color: 'text-yellow-500', hoverColor: 'hover:bg-yellow-500/10 hover:border-yellow-500/50', bgColor: 'bg-yellow-500/10', dialogues: [
+      "A calm mind is a great starting point for the day.",
+      "Feeling neutral is a chance for quiet reflection.",
+      "Thanks for checking in. Every feeling is valid.",
+      "It's okay to just be. Let's see what the day holds."
+  ]},
+  { name: 'Sad', icon: Frown, color: 'text-blue-500', hoverColor: 'hover:bg-blue-500/10 hover:border-blue-500/50', bgColor: 'bg-blue-500/10', dialogues: [
+      "It's brave to acknowledge when you're feeling down. We're here for you.",
+      "Remember, this feeling is temporary. Be gentle with yourself.",
+      "Thank you for sharing. It's okay not to be okay.",
+      "Consider a short walk or some quiet music. Small acts of self-care can help."
+  ]},
 ];
 
 const defaultWellnessData = [
@@ -63,7 +78,7 @@ const fetchLatestWellnessData = async () => {
 
 
 export default function DashboardPage() {
-  const [selectedMood, setSelectedMood] = useState<string | null>(null);
+  const [selectedMood, setSelectedMood] = useState<{ name: string; dialogue: string; } | null>(null);
   const [wellnessData, setWellnessData] = useState(defaultWellnessData);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showMoodCard, setShowMoodCard] = useState(true);
@@ -85,7 +100,12 @@ export default function DashboardPage() {
   }, []);
 
   const handleMoodSelect = (moodName: string) => {
-    setSelectedMood(moodName);
+    const mood = moodOptions.find(m => m.name === moodName);
+    if (!mood) return;
+
+    const dialogue = mood.dialogues[Math.floor(Math.random() * mood.dialogues.length)];
+    setSelectedMood({ name: moodName, dialogue });
+
     setIsAnimating(true);
     setTimeout(() => {
         setShowMoodCard(false);
@@ -102,7 +122,7 @@ export default function DashboardPage() {
     }
   };
 
-  const confirmedMood = moodOptions.find(m => m.name === selectedMood);
+  const confirmedMood = moodOptions.find(m => m.name === selectedMood?.name);
 
   return (
     <div className="container mx-auto p-4 md:p-8 space-y-8 animate-fade-in">
@@ -125,11 +145,11 @@ export default function DashboardPage() {
                 {moodOptions.map((mood) => (
                   <Button
                     key={mood.name}
-                    variant={selectedMood === mood.name ? 'default' : 'outline'}
+                    variant="outline"
                     className={cn(
                       'flex-col h-24 w-24 rounded-lg transition-all transform hover:-translate-y-1',
-                       selectedMood === mood.name ? 'bg-primary/80 text-primary-foreground' : mood.hoverColor,
-                       selectedMood === mood.name && isAnimating ? 'animate-pulse-once' : ''
+                       mood.hoverColor,
+                       selectedMood?.name === mood.name && isAnimating ? 'animate-pulse-once' : ''
                     )}
                     onClick={() => handleMoodSelect(mood.name)}
                     disabled={isAnimating}
@@ -145,8 +165,8 @@ export default function DashboardPage() {
          <Card className={cn("shadow-lg animate-fade-in", confirmedMood.bgColor)}>
             <CardContent className="p-6 flex flex-col items-center justify-center text-center">
                 <confirmedMood.icon className={cn("h-12 w-12 mb-4", confirmedMood.color)} />
-                <CardTitle className="font-headline text-2xl">Thank You!</CardTitle>
-                <CardDescription>Your mood for today ({confirmedMood.name}) has been recorded.</CardDescription>
+                <CardTitle className="font-headline text-2xl">Thanks for sharing!</CardTitle>
+                <CardDescription className="italic">"{selectedMood?.dialogue}"</CardDescription>
             </CardContent>
         </Card>
       ) : null}
