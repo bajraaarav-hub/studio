@@ -2,7 +2,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { Smile, Meh, Frown, Sparkles, BookOpen, CheckCircle, MessageSquare, Star } from 'lucide-react';
+import { Smile, Meh, Frown, Sparkles, BookOpen, MessageSquare, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Link from 'next/link';
@@ -13,9 +13,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 
 const moodOptions = [
-  { name: 'Happy', icon: Smile, color: 'text-green-500', hoverColor: 'hover:bg-green-500/10 hover:border-green-500/50' },
-  { name: 'Neutral', icon: Meh, color: 'text-yellow-500', hoverColor: 'hover:bg-yellow-500/10 hover:border-yellow-500/50' },
-  { name: 'Sad', icon: Frown, color: 'text-blue-500', hoverColor: 'hover:bg-blue-500/10 hover:border-blue-500/50' },
+  { name: 'Happy', icon: Smile, color: 'text-green-500', hoverColor: 'hover:bg-green-500/10 hover:border-green-500/50', bgColor: 'bg-green-500/10' },
+  { name: 'Neutral', icon: Meh, color: 'text-yellow-500', hoverColor: 'hover:bg-yellow-500/10 hover:border-yellow-500/50', bgColor: 'bg-yellow-500/10' },
+  { name: 'Sad', icon: Frown, color: 'text-blue-500', hoverColor: 'hover:bg-blue-500/10 hover:border-blue-500/50', bgColor: 'bg-blue-500/10' },
 ];
 
 const defaultWellnessData = [
@@ -102,6 +102,7 @@ export default function DashboardPage() {
     }
   };
 
+  const confirmedMood = moodOptions.find(m => m.name === selectedMood);
 
   return (
     <div className="container mx-auto p-4 md:p-8 space-y-8 animate-fade-in">
@@ -140,15 +141,15 @@ export default function DashboardPage() {
               </div>
             </CardContent>
           </Card>
-      ) : (
-         <Card className="shadow-lg animate-fade-in bg-accent/20">
+      ) : confirmedMood ? (
+         <Card className={cn("shadow-lg animate-fade-in", confirmedMood.bgColor)}>
             <CardContent className="p-6 flex flex-col items-center justify-center text-center">
-                <CheckCircle className="h-12 w-12 text-green-500 mb-4" />
+                <confirmedMood.icon className={cn("h-12 w-12 mb-4", confirmedMood.color)} />
                 <CardTitle className="font-headline text-2xl">Thank You!</CardTitle>
-                <CardDescription>Your mood for today has been recorded.</CardDescription>
+                <CardDescription>Your mood for today ({confirmedMood.name}) has been recorded.</CardDescription>
             </CardContent>
         </Card>
-      )}
+      ) : null}
 
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -285,5 +286,7 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
 
     
