@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 
 export default function Loading() {
   return (
-    <div className="container mx-auto p-4 md:p-8 space-y-8 animate-pulse">
+    <div className="container mx-auto p-4 md:p-8 space-y-8">
       {/* Title Skeleton */}
       <div className="text-center space-y-3">
         <Skeleton className="h-12 w-3/4 mx-auto rounded-lg" />

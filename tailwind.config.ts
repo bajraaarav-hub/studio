@@ -96,6 +96,11 @@ export default {
         'fade-out-down': {
           '0%': { opacity: '1', transform: 'translateY(0)' },
           '100%': { opacity: '0', transform: 'translateY(20px)' },
+        },
+        'shimmer': {
+          '100%': {
+            'transform': 'translateX(100%)',
+          },
         }
       },
       animation: {
@@ -104,6 +109,7 @@ export default {
         'pulse-once': 'pulse-once 0.5s ease-in-out',
         'fade-in': 'fade-in 0.5s ease-in-out',
         'fade-out-down': 'fade-out-down 0.5s ease-out forwards',
+        'shimmer': 'shimmer 2s infinite linear',
       },
     },
   },
