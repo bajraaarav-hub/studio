@@ -60,7 +60,7 @@ export default function CustomSessionPage() {
   }
 
   return (
-    <div className="container mx-auto p-4 md:p-8">
+    <div className="container mx-auto p-4 md:p-8 animate-fade-in">
       <div className="text-center mb-8">
         <h1 className="text-4xl md:text-5xl font-headline tracking-tight">Build Your Own Session</h1>
         <p className="text-muted-foreground mt-2 text-lg">Mix and match services to create your perfect wellness experience.</p>

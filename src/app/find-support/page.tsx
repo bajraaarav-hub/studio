@@ -68,7 +68,7 @@ export default function FindSupportPage() {
 
 
   return (
-    <div className="container mx-auto p-4 md:p-8">
+    <div className="container mx-auto p-4 md:p-8 animate-fade-in">
       <div className="text-center mb-8">
         <h1 className="text-4xl md:text-5xl font-headline tracking-tight">Find Nearby Support</h1>
         <p className="text-muted-foreground mt-2 text-lg">Locate verified neuro-consultants and therapy centers near you.</p>

@@ -142,7 +142,7 @@ export default function JournalPage() {
   };
 
   return (
-    <div className="container mx-auto p-4 md:p-8">
+    <div className="container mx-auto p-4 md:p-8 animate-fade-in">
       <div className="grid md:grid-cols-3 gap-8">
         <div className="md:col-span-1">
           <Card className="sticky top-24 shadow-lg">
