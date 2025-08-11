@@ -137,8 +137,8 @@ export default function DashboardPage() {
             isAnimating ? "animate-fade-out-down" : "animate-fade-in"
           )}>
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">How are you feeling today?</CardTitle>
-              <CardDescription>Select a mood to help track your emotional wellness.</CardDescription>
+              <CardTitle className="font-headline text-3xl">How are you feeling today?</CardTitle>
+              <CardDescription className="text-base">Select a mood to help track your emotional wellness.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="flex justify-center space-x-4">
@@ -154,8 +154,8 @@ export default function DashboardPage() {
                     onClick={() => handleMoodSelect(mood.name)}
                     disabled={isAnimating}
                   >
-                    <mood.icon className={cn('h-12 w-12 mb-2', mood.color)} />
-                    <span className="font-body text-lg">{mood.name}</span>
+                    <mood.icon className={cn('h-16 w-16 mb-2', mood.color)} />
+                    <span className="font-body text-xl">{mood.name}</span>
                   </Button>
                 ))}
               </div>
@@ -312,3 +312,4 @@ export default function DashboardPage() {
     
 
     
+
