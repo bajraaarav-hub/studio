@@ -16,6 +16,7 @@ import {
   Lock,
   AlertTriangle,
   MapPin,
+  Trash2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -48,6 +49,17 @@ import type { JournalEntry } from '@/lib/types';
 import { Progress } from '@/components/ui/progress';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Link from 'next/link';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 const journalFormSchema = z.object({
   journalEntry: z.string().min(10, { message: 'Journal entry must be at least 10 characters long.' }),
@@ -141,6 +153,16 @@ export default function JournalPage() {
     }
   };
 
+  const handleDeleteAllEntries = () => {
+    localStorage.removeItem('journalEntries');
+    setJournalEntries([]);
+    setHasSubmittedToday(false);
+    toast({
+        title: 'All entries deleted.',
+        description: 'Your journal is now empty.',
+    })
+  }
+
   return (
     <div className="container mx-auto p-4 md:p-8 animate-fade-in">
       <div className="grid md:grid-cols-3 gap-8">
@@ -216,7 +238,31 @@ export default function JournalPage() {
         </div>
 
         <div className="md:col-span-2">
-          <h2 className="text-3xl font-headline mb-4">Past Entries</h2>
+            <div className="flex justify-between items-center mb-4">
+                <h2 className="text-3xl font-headline">Past Entries</h2>
+                {journalEntries.length > 0 && (
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="destructive" size="sm">
+                            <Trash2 className="mr-2 h-4 w-4" />
+                            Delete All
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This action cannot be undone. This will permanently delete all of your journal entries.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={handleDeleteAllEntries}>Continue</AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                )}
+            </div>
           {journalEntries.length > 0 ? (
             <Accordion type="single" collapsible className="w-full space-y-4">
               {journalEntries.map((entry) => (
