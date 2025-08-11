@@ -147,15 +147,15 @@ export default function DashboardPage() {
                     key={mood.name}
                     variant="outline"
                     className={cn(
-                      'flex-col h-24 w-24 rounded-lg transition-all transform hover:-translate-y-1',
+                      'flex-col h-32 w-32 rounded-lg transition-all transform hover:-translate-y-1',
                        mood.hoverColor,
                        selectedMood?.name === mood.name && isAnimating ? 'animate-pulse-once' : ''
                     )}
                     onClick={() => handleMoodSelect(mood.name)}
                     disabled={isAnimating}
                   >
-                    <mood.icon className={cn('h-10 w-10 mb-2', mood.color)} />
-                    <span className="font-body">{mood.name}</span>
+                    <mood.icon className={cn('h-12 w-12 mb-2', mood.color)} />
+                    <span className="font-body text-lg">{mood.name}</span>
                   </Button>
                 ))}
               </div>
