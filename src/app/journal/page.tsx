@@ -304,7 +304,7 @@ export default function JournalPage() {
                           <CardTitle className="font-headline flex items-center"><Sparkles className="mr-2 text-primary"/> AI Reflection</CardTitle>
                         </CardHeader>
                         <CardContent>
-                          <p className="italic mb-4 text-card-foreground/80">{entry.reflection.reflection}</p>
+                          <p className="text-base italic mb-4 text-card-foreground/80">{entry.reflection.reflection}</p>
                            <p className="text-sm font-medium">Stress Level: {entry.reflection.stressLevel}/100</p>
                           <Progress value={entry.reflection.stressLevel} className="mt-2 h-2" />
                         </CardContent>
