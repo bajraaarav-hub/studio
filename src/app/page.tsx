@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useSubscription } from '@/hooks/useSubscription';
 
 const plans = [
   {
@@ -75,6 +76,7 @@ export default function HomePage() {
   const { toast } = useToast();
   const [selectedPlan, setSelectedPlan] = useState<(typeof plans)[0] | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { setHasSubscription } = useSubscription();
 
   const handleChoosePlanClick = (plan: (typeof plans)[0]) => {
     setSelectedPlan(plan);
@@ -83,6 +85,11 @@ export default function HomePage() {
 
   const handleConfirmBooking = () => {
     if (!selectedPlan) return;
+    
+    // This is where we "unlock" the app
+    localStorage.setItem('hasSubscription', 'true');
+    setHasSubscription(true);
+
     toast({
         title: 'Subscription Confirmed!',
         description: `You have successfully subscribed to the ${selectedPlan.name} plan. This is a demo.`,

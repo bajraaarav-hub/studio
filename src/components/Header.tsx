@@ -19,6 +19,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useSubscription } from '@/hooks/useSubscription';
 
 
 const navLinks = [
@@ -33,6 +34,7 @@ export function Header() {
   const pathname = usePathname();
   const [isLoginDialogOpen, setIsLoginDialogOpen] = useState(false);
   const { user, loading, signOut } = useAuth();
+  const { hasSubscription } = useSubscription();
 
   const handleProfileClick = () => {
     if (!user) {
@@ -46,11 +48,18 @@ export function Header() {
       {navLinks.map(({ href, label, icon: Icon }) => (
         <Link
           key={href}
-          href={href}
+          href={hasSubscription ? href : '#'}
+          aria-disabled={!hasSubscription}
           className={cn(
-            'text-sm font-medium transition-colors hover:text-primary flex items-center gap-2',
-            pathname === href ? 'text-primary' : 'text-muted-foreground'
+            'text-sm font-medium transition-all hover:text-primary flex items-center gap-2',
+            pathname === href ? 'text-primary' : 'text-muted-foreground',
+            !hasSubscription && href !== '/pricing' && 'cursor-not-allowed opacity-50 blur-[1px]'
           )}
+          onClick={(e) => {
+            if (!hasSubscription && href !== '/pricing') {
+              e.preventDefault();
+            }
+          }}
         >
           {Icon && <Icon className="h-4 w-4" />}
           {label}
@@ -121,13 +130,20 @@ export function Header() {
                     <span className="font-bold font-headline text-xl">Soul Stretch</span>
                   </Link>
                   {navLinks.map(({ href, label }) => (
-                    <Link
+                     <Link
                       key={href}
-                      href={href}
+                      href={hasSubscription ? href : '#'}
+                      aria-disabled={!hasSubscription}
                       className={cn(
                         'text-lg font-medium',
-                        pathname === href ? 'text-primary' : 'text-muted-foreground'
+                        pathname === href ? 'text-primary' : 'text-muted-foreground',
+                         !hasSubscription && href !== '/pricing' && 'cursor-not-allowed opacity-50'
                       )}
+                       onClick={(e) => {
+                        if (!hasSubscription && href !== '/pricing') {
+                          e.preventDefault();
+                        }
+                      }}
                     >
                       {label}
                     </Link>
