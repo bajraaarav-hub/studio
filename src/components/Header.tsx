@@ -22,7 +22,7 @@ import {
 
 
 const navLinks = [
-  { href: '/', label: 'Dashboard' },
+  { href: '/dashboard', label: 'Dashboard' },
   { href: '/sessions', label: 'Sessions' },
   { href: '/journal', label: 'Journal' },
   { href: '/pricing', label: 'Pricing' },
