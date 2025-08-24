@@ -18,6 +18,7 @@ const PersonalizedReflectionInputSchema = z.object({
   cholesterolLevel: z.number().describe('The cholesterol level recorded in the journal entry.'),
   heartRate: z.number().describe('The heart rate recorded in the journal entry.'),
   journalEntry: z.string().describe('The user journal entry.'),
+  relationshipThoughts: z.string().optional().describe('The user\'s thoughts about their relationships.'),
 });
 export type PersonalizedReflectionInput = z.infer<typeof PersonalizedReflectionInputSchema>;
 
@@ -45,6 +46,11 @@ const prompt = ai.definePrompt({
   Cholesterol Level: {{{cholesterolLevel}}}
   Heart Rate: {{{heartRate}}}
   Journal Entry: {{{journalEntry}}}
+  {{#if relationshipThoughts}}
+  Relationship Thoughts: {{{relationshipThoughts}}}
+
+  Based on all the information, provide a holistic reflection. If relationship thoughts are provided, offer gentle, constructive advice or observations on it.
+  {{/if}}
 
   Reflection:`,
 });

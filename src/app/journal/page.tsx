@@ -17,6 +17,7 @@ import {
   AlertTriangle,
   MapPin,
   Trash2,
+  HeartHandshake,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -68,6 +69,7 @@ const journalFormSchema = z.object({
   bloodPressure: z.string().regex(/^\d{2,3}\/\d{2,3}$/, { message: 'Format must be e.g., 120/80' }),
   oxygenLevel: z.coerce.number().min(80).max(100, { message: 'Must be between 80 and 100.' }),
   cholesterolLevel: z.coerce.number().positive({ message: 'Must be a positive number.' }),
+  relationshipThoughts: z.string().optional(),
 });
 
 type JournalFormValues = z.infer<typeof journalFormSchema>;
@@ -114,6 +116,7 @@ export default function JournalPage() {
       bloodPressure: '120/80',
       oxygenLevel: 98,
       cholesterolLevel: 150,
+      relationshipThoughts: '',
     },
   });
   
@@ -194,6 +197,22 @@ export default function JournalPage() {
                           <FormLabel>Today's Thoughts</FormLabel>
                           <FormControl>
                             <Textarea placeholder="How was your day? What's on your mind?" {...field} rows={5} disabled={hasSubmittedToday} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="relationshipThoughts"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="flex items-center">
+                            <HeartHandshake className="inline h-4 w-4 mr-1" />
+                            Relationship Thoughts (Optional)
+                          </FormLabel>
+                          <FormControl>
+                            <Textarea placeholder="Any thoughts on your relationships today?" {...field} rows={3} disabled={hasSubmittedToday} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -298,13 +317,23 @@ export default function JournalPage() {
                         <p className="whitespace-pre-wrap">{entry.input.journalEntry}</p>
                       </CardContent>
                     </Card>
+                    {entry.input.relationshipThoughts && (
+                        <Card className="mt-4">
+                            <CardHeader>
+                                <CardTitle className="font-headline flex items-center"><HeartHandshake className="mr-2" /> Relationship Thoughts</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="whitespace-pre-wrap">{entry.input.relationshipThoughts}</p>
+                            </CardContent>
+                        </Card>
+                    )}
                     {entry.reflection && (
                        <Card className="mt-4 bg-primary/5">
                         <CardHeader>
                           <CardTitle className="font-headline flex items-center"><Sparkles className="mr-2 text-primary"/> AI Reflection</CardTitle>
                         </CardHeader>
                         <CardContent>
-                          <p className="text-base italic mb-4 text-card-foreground/80">{entry.reflection.reflection}</p>
+                          <p className="text-lg italic mb-4 text-card-foreground/80">{entry.reflection.reflection}</p>
                            <p className="text-sm font-medium">Stress Level: {entry.reflection.stressLevel}/100</p>
                           <Progress value={entry.reflection.stressLevel} className="mt-2 h-2" />
                         </CardContent>
